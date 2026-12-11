@@ -176,7 +176,22 @@
     color: var(--brand-dark); margin: 0 0 4px;
   }
   .panel h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); font-weight: 900; margin-bottom: 14px; }
-  .passage { font-size: 1.3rem; line-height: 1.8; margin: 0 0 22px; max-width: 38em; }
+  .read { display: grid; gap: 20px; margin-bottom: 22px; }
+  .passage { font-size: 1.3rem; line-height: 1.8; margin: 0; max-width: 38em; }
+  .pics { display: grid; gap: 16px; }
+  .pics:empty { display: none; }
+  .pics figure { margin: 0; }
+  .pics img {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 18px; border: 3px solid var(--line); background: #F4EEE2;
+  }
+  .pics figcaption { margin-top: 6px; text-align: center; font-size: .95rem; color: var(--ink-soft); }
+  @media (min-width: 900px) {
+    .read.has-pics { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 28px; }
+  }
+  @media (min-width: 560px) and (max-width: 899px) {
+    .pics.two { grid-template-columns: 1fr 1fr; }
+  }
   .vocab {
     font-weight: 800; color: var(--sun-ink);
     background: linear-gradient(transparent 55%, var(--sun) 55%);
@@ -571,7 +586,7 @@ const DATA = {
   },
   {
    "id": "usa",
-   "name": "United States",
+   "name": "The US",
    "flag": "🇺🇸",
    "region": "North America",
    "word_bank": [
@@ -909,6 +924,82 @@ const DATA = {
 };
 const CUE_MD = "# Lesson 5 Speech Cue Card Template\n\n1. Greeting & Hook:\n\"Hello everyone! Today I will tell you about going to school in [Country Name]. Did you know that [write 1 surprising fact]?\"\n\n2. Getting Ready (Lesson 1):\n\"First, in [Country Name], students get to school by [transport]. They wear [clothes / uniform / shoes].\"\n\n3. Inside the Classroom (Lesson 2):\n\"Second, school starts at [time] and finishes at [time]. One interesting rule or class is [detail]. This is different from Japan because [comparison].\"\n\n4. Lunch & Recess (Lesson 3):\n\"Third, at lunchtime, students eat [food] in [place]. At recess, they like to [activity].\"\n\n5. After School & Traditions (Lesson 4):\n\"Finally, after school, kids [after-school activity]. A special school tradition is [tradition/holiday].\"\n\n6. Closing Opinion:\n\"If I could visit a school in [Country Name], I would really like to try [favorite detail] because [reason]. Thank you for listening! Do you have any questions?\"\n";
 
+// Picture captions: one per lesson (1–4) for each country id.
+const PICS = {
+ "finland": [
+  "Walking to school in the snow",
+  "A cozy Finnish classroom",
+  "Serving yourself in the cafeteria",
+  "Sledding at the Laskiainen festival"
+ ],
+ "kenya": [
+  "A colorful matatu minibus",
+  "Morning assembly",
+  "Githeri: corn and bean stew",
+  "Dancing at a school festival"
+ ],
+ "brazil": [
+  "Going to school by boat",
+  "A busy Brazilian classroom",
+  "Pão de queijo: warm cheese bread",
+  "Dancing at Festa Junina"
+ ],
+ "australia": [
+  "No Hat, No Play!",
+  "School of the Air",
+  "A packed lunch from home",
+  "The Book Week costume parade"
+ ],
+ "france": [
+  "A cartable school bag",
+  "Cursive writing with a fountain pen",
+  "A four-course school lunch",
+  "Games at La Kermesse"
+ ],
+ "usa": [
+  "The yellow school bus",
+  "Hallway lockers",
+  "Lunch in the cafeteria",
+  "Pajama Day in Spirit Week"
+ ],
+ "bangladesh": [
+  "The boat school arrives",
+  "A classroom inside the boat",
+  "Break time on the boat",
+  "Masks for Bengali New Year"
+ ],
+ "germany": [
+  "A boxy backpack with reflectors",
+  "A Grundschule classroom",
+  "Pausenbrot: a break-time sandwich",
+  "A Schultüte on the first day"
+ ],
+ "norway": [
+  "Skiing to school",
+  "Uteskole: outdoor school",
+  "Matpakke with brown cheese",
+  "The children's parade on May 17th"
+ ],
+ "morocco": [
+  "Smocks over everyday clothes",
+  "A Moroccan classroom",
+  "Tagine and mint tea at home",
+  "Street soccer after school"
+ ],
+ "egypt": [
+  "Going to school in Cairo",
+  "Morning line-up in the courtyard",
+  "A ta'amiya (falafel) sandwich",
+  "Fanous lanterns for Ramadan"
+ ],
+ "uae": [
+  "Getting to school in the UAE",
+  "A robotics lesson",
+  "Recess in a cool indoor gym",
+  "Collecting treats at Hag Al Laila"
+ ]
+};
+
 const TEACHER_PIN = "1234";
 const STORE_KEY = "wsrp.unlockedLessons.v1";
 const LOCKABLE = [2, 3, 4];
@@ -955,7 +1046,8 @@ let tab = "1";        // "1".."4" or "cue"
 function fillBlanks(text) {
   return esc(text).replace(/\[([^\]]+)\]/g, (m, inner) => {
     if (country && /^country( name)?$/i.test(inner.trim())) {
-      return '<span class="blank filled">' + esc(country.name) + "</span>";
+      // These blanks always sit mid-sentence, so "The US" reads "the US".
+      return '<span class="blank filled">' + esc(country.name.replace(/^The /, "the ")) + "</span>";
     }
     return '<span class="blank">' + inner + "</span>";
   });
@@ -1031,7 +1123,8 @@ function renderPanel() {
   }
   return '<p class="kicker">Lesson ' + n + "</p>" +
     "<h2>" + esc(lesson.title) + "</h2>" +
-    '<p class="passage">' + highlightVocab(lesson.text, country.word_bank) + "</p>" +
+    '<div class="read"><p class="passage">' + highlightVocab(lesson.text, country.word_bank) + "</p>" +
+    '<div class="pics" id="pics"></div></div>' +
     '<button class="btn ghost small" type="button" data-phrases="' + n + '">💬 Lesson ' + n + " target phrases</button>";
 }
 
@@ -1057,6 +1150,40 @@ function renderCountry() {
     "</dl></section>" +
     '<div class="tabs" role="tablist" aria-label="Lessons">' + tabs + "</div>" +
     '<section class="panel" id="panel" role="tabpanel" aria-labelledby="tab-' + tab + '" tabindex="0">' + renderPanel() + "</section>";
+  loadPics();
+}
+
+/* ---------- lesson pictures ----------
+   Optional files in an "images" folder next to this page:
+     images/<country id>-<lesson>.jpg      e.g. images/finland-1.jpg
+     images/<country id>-<lesson>b.jpg     optional second picture
+   (.png also works.) A picture that is missing is simply not shown. */
+function loadPics() {
+  const box = $("#pics");
+  if (!box) return;
+  const captions = PICS[country.id] || [];
+  const caption = captions[Number(tab) - 1] || "";
+  ["", "b"].forEach((suffix) => {
+    const base = "images/" + country.id + "-" + tab + suffix;
+    const exts = [".jpg", ".png"];
+    const fig = document.createElement("figure");
+    const img = new Image();
+    img.alt = suffix ? "" : caption;
+    img.onload = () => {
+      if (!box.isConnected) return;
+      fig.appendChild(img);
+      if (!suffix && caption) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = caption;
+        fig.appendChild(cap);
+      }
+      if (suffix) box.appendChild(fig); else box.prepend(fig);
+      box.classList.toggle("two", box.children.length > 1);
+      box.parentNode.classList.add("has-pics");
+    };
+    img.onerror = () => { if (exts.length) img.src = base + exts.shift(); };
+    img.src = base + exts.shift();
+  });
 }
 
 function render() {
