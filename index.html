@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World School Research Portal</title>
+<meta name="description" content="Schools Around the World — a class research portal.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FFF8EC;
+    --card: #FFFFFF;
+    --ink: #26233A;
+    --ink-soft: #55506B;
+    --line: #EADFC9;
+    --brand: #1D5FD1;
+    --brand-dark: #154AA6;
+    --brand-tint: #E4EEFF;
+    --sun: #FFD24A;
+    --sun-tint: #FFF3C4;
+    --sun-ink: #5A4300;
+    --leaf: #1E7F4F;
+    --leaf-tint: #DDF5E6;
+    --coral: #C7381F;
+    --radius: 22px;
+    --shadow: 0 2px 0 rgba(38,35,58,.06), 0 8px 24px rgba(38,35,58,.08);
+    --round: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Nunito", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 19px;
+    line-height: 1.6;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1, h2, h3 { font-family: var(--round); line-height: 1.2; margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; border-radius: 12px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--brand-dark);
+  }
+  .site-header .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: 12px; padding-bottom: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    background: none; border: 0; padding: 4px 6px; margin-left: -6px;
+    color: #fff; text-align: left;
+    font-family: var(--round); font-weight: 800; font-size: clamp(1.05rem, 3.6vw, 1.5rem); line-height: 1.15;
+  }
+  .brand .globe { font-size: 1.6em; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 10px 20px;
+    border: 0; border-radius: 999px;
+    font-family: var(--round); font-weight: 800; font-size: 1rem; line-height: 1.2;
+    background: var(--brand); color: #fff;
+    box-shadow: 0 4px 0 var(--brand-dark);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-dark); }
+  .btn.sun { background: var(--sun); color: var(--sun-ink); box-shadow: 0 4px 0 #D9A800; white-space: nowrap; }
+  .btn.sun:active { box-shadow: 0 1px 0 #D9A800; }
+  .btn.ghost { background: #fff; color: var(--brand-dark); box-shadow: 0 0 0 2px var(--brand) inset, 0 4px 0 var(--brand-tint); }
+  .btn.small { min-height: 42px; padding: 6px 16px; font-size: .95rem; }
+
+  main { flex: 1; padding: 28px 0 48px; }
+
+  /* ---------- Home ---------- */
+  .hero { text-align: center; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(1.8rem, 5.5vw, 2.8rem); font-weight: 900; }
+  .hero p { margin: 10px auto 0; max-width: 34em; color: var(--ink-soft); font-size: 1.1rem; }
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+  .country-card {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 24px 14px 20px;
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  .country-card:hover, .country-card:focus-visible {
+    transform: translateY(-4px) rotate(-.6deg);
+    border-color: var(--brand);
+    box-shadow: 0 6px 0 var(--brand-tint), 0 14px 28px rgba(38,35,58,.12);
+  }
+  .country-card .flag { font-size: 4.2rem; line-height: 1.1; }
+  .country-card .name { font-family: var(--round); font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
+  .tag {
+    display: inline-block; padding: 3px 14px; border-radius: 999px;
+    font-family: var(--round); font-weight: 700; font-size: .9rem;
+    background: var(--brand-tint); color: #123F8C;
+  }
+  .tag.r-africa { background: #FFE6CC; color: #7A3B00; }
+  .tag.r-south-america { background: var(--leaf-tint); color: #125435; }
+  .tag.r-oceania { background: #D5F3F5; color: #0B5158; }
+  .tag.r-north-america { background: #FFE0DC; color: #8A2212; }
+  .tag.r-south-asia { background: #EDE3FF; color: #4B2A99; }
+  .tag.r-middle-east, .tag.r-africa-middle-east { background: var(--sun-tint); color: var(--sun-ink); }
+
+  /* ---------- Country ---------- */
+  .back { margin-bottom: 18px; }
+  .country-head {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .country-head .flag { font-size: clamp(3.6rem, 12vw, 5.5rem); line-height: 1; }
+  .country-head h1 { font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 900; margin-bottom: 8px; }
+
+  .wordbank {
+    background: var(--sun-tint);
+    border: 3px dashed #E2B62C;
+    border-radius: var(--radius);
+    padding: 20px 22px 22px;
+    margin-bottom: 26px;
+  }
+  .wordbank h2 { font-size: 1.4rem; font-weight: 900; color: var(--sun-ink); margin-bottom: 14px; }
+  .wordbank dl { margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .wordbank .entry { background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: 0 2px 0 rgba(90,67,0,.12); }
+  .wordbank dt { font-family: var(--round); font-weight: 800; font-size: 1.2rem; color: var(--brand-dark); }
+  .wordbank dd { margin: 0; color: var(--ink-soft); }
+
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px; margin: 0 -4px;
+    scrollbar-width: thin;
+  }
+  .tab {
+    flex: 0 0 auto;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 56px; padding: 8px 18px;
+    background: #fff; color: var(--ink);
+    border: 3px solid var(--line); border-radius: 18px;
+    font-family: var(--round); font-weight: 800; font-size: 1rem; line-height: 1.2;
+  }
+  .tab small { font-weight: 700; font-size: .78rem; color: var(--ink-soft); }
+  .tab[aria-selected="true"] { background: var(--brand); border-color: var(--brand-dark); color: #fff; }
+  .tab[aria-selected="true"] small { color: #DCE8FF; }
+  .tab.locked { background: #F4EEE2; color: #6B6580; border-style: dashed; }
+  .tab.locked[aria-selected="true"] { background: #6B6580; border-color: #55506B; color: #fff; border-style: solid; }
+  .tab.locked[aria-selected="true"] small { color: #EDEAF5; }
+  .tab.cue { border-color: #9AD3B1; }
+  .tab.cue[aria-selected="true"] { background: var(--leaf); border-color: #125435; }
+  .tab.cue[aria-selected="true"] small { color: #DDF5E6; }
+
+  .panel {
+    background: var(--card);
+    border: 3px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(20px, 4vw, 34px);
+  }
+  .panel .kicker {
+    font-family: var(--round); font-weight: 800; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--brand-dark); margin: 0 0 4px;
+  }
+  .panel h2 { font-size: clamp(1.5rem, 4.5vw, 2rem); font-weight: 900; margin-bottom: 14px; }
+  .passage { font-size: 1.3rem; line-height: 1.8; margin: 0 0 22px; max-width: 38em; }
+  .vocab {
+    font-weight: 800; color: var(--sun-ink);
+    background: linear-gradient(transparent 55%, var(--sun) 55%);
+    padding: 0 2px; border-radius: 3px;
+  }
+  .soon { text-align: center; padding: 28px 10px; }
+  .soon .big { font-size: 4rem; line-height: 1; }
+  .soon h2 { margin: 10px 0 6px; }
+  .soon p { margin: 0; color: var(--ink-soft); }
+
+  /* ---------- Blanks / phrases / cue card ---------- */
+  .blank {
+    display: inline-block; padding: 0 10px; margin: 0 1px;
+    border-bottom: 3px solid var(--brand); border-radius: 6px 6px 0 0;
+    background: var(--brand-tint); color: #123F8C;
+    font-weight: 700; font-size: .9em; white-space: nowrap;
+  }
+  .blank.filled { background: var(--leaf-tint); border-color: var(--leaf); color: #125435; }
+  .cue-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
+  .cue-steps li {
+    counter-increment: step;
+    position: relative; padding: 14px 16px 16px 66px;
+    background: #F6FBF8; border: 2px solid #CDE9D8; border-radius: 18px;
+  }
+  .cue-steps li::before {
+    content: counter(step);
+    position: absolute; left: 14px; top: 14px;
+    width: 38px; height: 38px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--leaf); color: #fff; font-family: var(--round); font-weight: 900;
+  }
+  .cue-steps h3 { font-size: 1.1rem; font-weight: 800; color: #125435; margin-bottom: 4px; }
+  .cue-steps p { margin: 0; font-size: 1.15rem; line-height: 2; }
+  .cue-intro { color: var(--ink-soft); margin: 0 0 18px; }
+
+  /* ---------- Dialogs ---------- */
+  dialog { border: 0; padding: 0; color: var(--ink); background: var(--bg); font-size: 19px; }
+  dialog::backdrop { background: rgba(38,35,58,.55); }
+  dialog.drawer {
+    margin: 0 0 0 auto;
+    width: min(500px, 100vw); max-width: 100vw;
+    height: 100vh; height: 100dvh; max-height: none;
+    box-shadow: -8px 0 30px rgba(0,0,0,.25);
+  }
+  dialog.modal { width: min(460px, calc(100vw - 28px)); border-radius: var(--radius); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .dlg-head {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 16px 20px; background: var(--sun); color: var(--sun-ink);
+  }
+  .dlg-head h2 { font-size: 1.4rem; font-weight: 900; }
+  .dlg-head.plain { background: #EDE8F7; color: var(--ink); }
+  .x {
+    width: 46px; height: 46px; border-radius: 50%; border: 0; flex: 0 0 auto;
+    background: rgba(255,255,255,.75); font-size: 1.3rem; font-weight: 900; line-height: 1;
+  }
+  .dlg-body { padding: 18px 20px 28px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    min-width: 48px; min-height: 48px; padding: 4px 14px;
+    border-radius: 999px; border: 3px solid var(--line); background: #fff;
+    font-family: var(--round); font-weight: 800;
+  }
+  .pill[aria-selected="true"] { background: var(--brand); border-color: var(--brand-dark); color: #fff; }
+  .pill.locked { border-style: dashed; color: #6B6580; background: #F4EEE2; }
+  .pill.locked[aria-selected="true"] { background: #6B6580; border-color: #55506B; color: #fff; border-style: solid; }
+  .phrase-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 12px; }
+  .phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .phrases li {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px;
+    font-size: 1.15rem; line-height: 1.9;
+  }
+  .phrases .n {
+    flex: 0 0 auto; width: 34px; height: 34px; margin-top: 3px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--sun); color: var(--sun-ink);
+    font-family: var(--round); font-weight: 900; font-size: 1rem; line-height: 1;
+  }
+
+  /* ---------- Teacher ---------- */
+  .field { display: grid; gap: 6px; margin-bottom: 14px; }
+  .field label { font-weight: 700; }
+  .field input {
+    font: inherit; font-size: 1.3rem; letter-spacing: .3em; text-align: center;
+    padding: 10px 12px; border-radius: 14px; border: 3px solid var(--line); background: #fff; color: var(--ink); width: 100%;
+  }
+  .field input.link { font-size: .85rem; letter-spacing: 0; text-align: left; }
+  .err { color: var(--coral); font-weight: 700; min-height: 1.6em; margin: 0; }
+  .switch-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; padding: 12px 16px; margin-bottom: 10px;
+    background: #fff; border: 3px solid var(--line); border-radius: 18px; text-align: left;
+  }
+  .switch-row .lbl { font-family: var(--round); font-weight: 800; line-height: 1.25; }
+  .switch-row .lbl small { display: block; font-family: var(--body); font-weight: 400; color: var(--ink-soft); font-size: .85rem; }
+  .switch-row .state {
+    flex: 0 0 auto; min-width: 128px; padding: 6px 12px; border-radius: 999px; text-align: center;
+    font-family: var(--round); font-weight: 800; font-size: .9rem;
+    background: #F4EEE2; color: #6B6580;
+  }
+  .switch-row[aria-checked="true"] { border-color: #9AD3B1; }
+  .switch-row[aria-checked="true"] .state { background: var(--leaf); color: #fff; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .note { font-size: .9rem; color: var(--ink-soft); margin: 14px 0 8px; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { border-top: 2px solid var(--line); padding: 16px 0 22px; color: var(--ink-soft); font-size: .9rem; }
+  .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .teacher-btn {
+    background: none; border: 0; padding: 8px 10px; border-radius: 10px;
+    color: #8A849C; font-size: .85rem;
+  }
+  .teacher-btn:hover { color: var(--ink); background: #F4EEE2; }
+
+  @media (max-width: 560px) {
+    body { font-size: 18px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .country-card { padding: 18px 8px 16px; }
+    .country-card .flag { font-size: 3.4rem; }
+    .country-card .name { font-size: 1.15rem; }
+    .btn.sun .long { display: none; }
+    .passage { font-size: 1.2rem; }
+    .cue-steps li { padding-left: 16px; padding-top: 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    .site-header, .site-footer, .back, .tabs, .wordbank { display: none !important; }
+    body { background: #fff; }
+    .panel { border: 0; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <button class="brand" id="homeBtn" type="button" aria-label="World School Research Portal — go to all countries">
+      <span class="globe" aria-hidden="true">🌍</span>
+      <span>World School Research Portal</span>
+    </button>
+    <button class="btn sun" id="phrasesBtn" type="button" aria-haspopup="dialog">
+      <span aria-hidden="true">💬</span> <span>Target Phrases</span>
+    </button>
+  </div>
+</header>
+
+<main><div class="wrap" id="app" tabindex="-1"></div></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Schools Around the World · Class Research Project</span>
+    <button class="teacher-btn" id="teacherBtn" type="button"><span aria-hidden="true">🔒</span> Teacher</button>
+  </div>
+</footer>
+
+<!-- Target Phrases drawer -->
+<dialog class="drawer" id="phrasesDlg" aria-labelledby="phrasesTitle">
+  <div class="dlg-head">
+    <h2 id="phrasesTitle">💬 Target Phrases</h2>
+    <button class="x" type="button" data-close aria-label="Close target phrases">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="pills" id="phrasePills" role="tablist" aria-label="Choose a lesson"></div>
+    <div id="phraseBody"></div>
+  </div>
+</dialog>
+
+<!-- Teacher dialog -->
+<dialog class="modal" id="teacherDlg" aria-labelledby="teacherTitle">
+  <div class="dlg-head plain">
+    <h2 id="teacherTitle">🔒 Teacher Mode</h2>
+    <button class="x" type="button" data-close aria-label="Close teacher mode">✕</button>
+  </div>
+  <div class="dlg-body" id="teacherBody"></div>
+</dialog>
+
+<script>
+"use strict";
+const DATA = {
+ "countries": [
+  {
+   "id": "finland",
+   "name": "Finland",
+   "flag": "🇫🇮",
+   "region": "Europe",
+   "word_bank": [
+    {
+     "word": "slippers",
+     "definition": "indoor shoes"
+    },
+    {
+     "word": "recess",
+     "definition": "break time"
+    },
+    {
+     "word": "cafeteria",
+     "definition": "school dining room"
+    },
+    {
+     "word": "winter sports",
+     "definition": "ice hockey, skiing"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "In Finland, most children walk or ride their bikes to school, even when it is freezing cold and snowy! They wear heavy winter coats, hats, and boots. There are no school uniforms. When students arrive at school, they take off their wet boots at the door and walk around in thick socks or indoor slippers."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "Finnish students start school at age seven. They have short school days—usually from 9:00 AM to 2:00 PM—and students call their teachers by their first names! Classrooms feel very relaxed and cozy. Students stay with the same teacher for several years, so the teacher knows every child very well."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Finland gives free hot lunches to every student. Kids walk through the cafeteria line and serve themselves vegetables, potatoes, fish or meat, bread, and a glass of milk. After every 45 minutes of class, students get 15 minutes of outdoor recess to play in the fresh air, rain or shine."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "Finnish kids get almost no homework! After school ends at 2:00 PM, many kids go to the library, play outside, or practice winter sports like ice hockey and cross-country skiing. In February, schools celebrate Laskiainen, a winter festival where kids go sledding down snowy hills and eat sweet cream buns."
+    }
+   }
+  },
+  {
+   "id": "kenya",
+   "name": "Kenya",
+   "flag": "🇰🇪",
+   "region": "Africa",
+   "word_bank": [
+    {
+     "word": "uniform",
+     "definition": "matching school clothes"
+    },
+    {
+     "word": "assembly",
+     "definition": "whole-school meeting"
+    },
+    {
+     "word": "porridge",
+     "definition": "hot grain cereal"
+    },
+    {
+     "word": "boarders",
+     "definition": "students who live at school"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "Nearly all students in Kenya wear neat school uniforms—such as sweaters, collared shirts, and shorts or skirts—in bright colors like green, blue, or red. In big cities like Nairobi, kids ride colorful minibuses called matatus. In countryside villages, some children walk for an hour along dirt roads with their friends to reach school."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "The school day starts early with a morning assembly outside, where students sing the national anthem and raise the flag. Classes are taught in both English and Swahili. Classrooms can be quite big, with 40 or more students, so kids work hard, share textbooks, and raise their hands eagerly to answer questions."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "At morning break, many schools serve warm porridge in mugs to give kids energy. For lunch, a popular meal is githeri—a hearty stew made of boiled corn and beans. During recess, almost everyone runs outside to play soccer with a leather or homemade ball, or plays a jumping game called kati."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "Some Kenyan schools have boarders who sleep in dormitories at the school during the week and go home on holidays. At the end of the school term, schools host big Music and Drama Festivals where students perform traditional dances, songs, and poems in front of parents and judges."
+    }
+   }
+  },
+  {
+   "id": "brazil",
+   "name": "Brazil",
+   "flag": "🇧🇷",
+   "region": "South America",
+   "word_bank": [
+    {
+     "word": "shift",
+     "definition": "morning or afternoon work time"
+    },
+    {
+     "word": "sneakers",
+     "definition": "sports shoes"
+    },
+    {
+     "word": "snack",
+     "definition": "small meal"
+    },
+    {
+     "word": "parade",
+     "definition": "celebration march"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "Because Brazil is very warm, school uniforms are light and comfortable—usually a school T-shirt, shorts or jeans, and sneakers. In big cities, parents drive their kids to school or use private school vans called peruas. In parts of the Amazon rainforest, children ride wooden boats along the river to get to class!"
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "Many schools in Brazil are very crowded, so they split the day into two shifts. Some kids go to school from 7:00 AM to 12:00 PM, and a completely different group of kids comes from 1:00 PM to 6:00 PM! Students have a long summer break in December and January, plus another break in July."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Because students only stay at school for half the day, they eat their main lunch at home with their families. At school, they have a 20-minute break for a snack like pão de queijo (warm cheese bread), fresh tropical fruit, or rice and beans. Recess is loud, lively, and full of soccer games."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After school, kids love playing soccer in the street or going to the beach if they live near the coast. Every June, schools celebrate Festa Junina (the June Festival). Students dress up in country-style clothes with straw hats, dance traditional square dances, and eat sweet corn cakes and popcorn."
+    }
+   }
+  },
+  {
+   "id": "australia",
+   "name": "Australia",
+   "flag": "🇦🇺",
+   "region": "Oceania",
+   "word_bank": [
+    {
+     "word": "brim",
+     "definition": "wide edge of a hat"
+    },
+    {
+     "word": "Outback",
+     "definition": "remote dry countryside"
+    },
+    {
+     "word": "satellite",
+     "definition": "space communication"
+    },
+    {
+     "word": "canteen",
+     "definition": "school food shop"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "Australian students wear school uniforms with a very important rule: 'No Hat, No Play!' Because the Australian sun is very strong, kids must wear wide-brim sun hats whenever they go outside. Most kids walk, ride bikes, or get dropped off by car, and they carry big lunchboxes and water bottles."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "School runs from about 9:00 AM to 3:00 PM. In big cities, classrooms look like Western schools with colorful posters and group tables. However, kids who live on giant farms in the remote Outback attend the 'School of the Air'—they stay home and talk to their teacher and classmates live over satellite internet!"
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Australian schools do not serve free classroom lunches. Instead, kids bring a packed lunch from home—like a Vegemite sandwich, fruit, and crackers—or buy a meat pie from the school canteen. Students get two outdoor breaks: a short morning snack break called 'Recess' and a longer 'Lunch' break for playing cricket or tag."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After school, many Australian kids go to swimming lessons, surf club, or netball practice. Once a year, schools celebrate Book Week with a giant costume parade—every student and teacher dresses up as their favorite storybook character for the whole school day!"
+    }
+   }
+  },
+  {
+   "id": "france",
+   "name": "France",
+   "flag": "🇫🇷",
+   "region": "Europe",
+   "word_bank": [
+    {
+     "word": "satchel",
+     "definition": "square school bag"
+    },
+    {
+     "word": "cursive",
+     "definition": "joined handwriting"
+    },
+    {
+     "word": "four-course",
+     "definition": "a meal with 4 parts"
+    },
+    {
+     "word": "afternoon off",
+     "definition": "free afternoon"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "French elementary students do not wear school uniforms. Kids wear their own stylish everyday clothes and carry a cartable—a wide, square backpack or satchel made to hold large notebooks without bending them. Most city kids walk to school with their parents or take public buses."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "School starts at 8:30 AM and ends around 4:30 PM, making it a long day! However, French elementary students get every Wednesday afternoon off (or the whole Wednesday off in many towns) for sports and art. In class, kids write with fountain pens and learn neat cursive handwriting from first grade."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Lunch is a big deal in France! Students get a 1.5-to-2-hour lunch break in the school cafeteria (la cantine). Instead of eating fast, kids sit at tables and eat a four-course hot meal prepared by chefs: a vegetable starter, a main meat or fish dish, a piece of cheese, and fruit or dessert."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "Because the school day ends at 4:30 PM, French kids have less time for evening clubs, though many play soccer, judo, or music on Wednesdays. Near the end of the school year in June, every school holds La Kermesse—a lively summer fair with carnival games, face painting, and student dances."
+    }
+   }
+  },
+  {
+   "id": "usa",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "region": "North America",
+   "word_bank": [
+    {
+     "word": "locker",
+     "definition": "small metal storage cabinet"
+    },
+    {
+     "word": "switch",
+     "definition": "change"
+    },
+    {
+     "word": "pledge",
+     "definition": "promise"
+    },
+    {
+     "word": "spirit week",
+     "definition": "themed dress-up week"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "In the United States, many elementary students ride big, bright yellow school buses that stop right near their homes. Most public schools do not have uniforms, so kids wear jeans, T-shirts, hoodies, and sneakers. Students carry colorful backpacks filled with folders, binders, and pencil boxes."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "School usually runs from 8:00 AM to 3:00 PM. Every morning, students stand up, put their hand over their heart, and say the Pledge of Allegiance to the American flag. Older elementary students keep their coats and books in hallway lockers and switch classrooms for different subjects like art, music, and science."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "At lunchtime, kids go to a large cafeteria. They can either buy hot food (like pizza, chicken nuggets, or tacos) or bring a 'brown-bag lunch' from home, such as a peanut butter and jelly sandwich. After eating, kids get 20–30 minutes of outdoor recess on swings, slides, and basketball courts."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After school, many kids play on community sports teams like Little League baseball, soccer, or gymnastics. Schools love fun dress-up days—during Spirit Week, students might wear pajamas to school on Monday, crazy socks on Tuesday, and their school colors on Friday!"
+    }
+   }
+  },
+  {
+   "id": "bangladesh",
+   "name": "Bangladesh",
+   "flag": "🇧🇩",
+   "region": "South Asia",
+   "word_bank": [
+    {
+     "word": "monsoon",
+     "definition": "heavy rainy season"
+    },
+    {
+     "word": "flood",
+     "definition": "water covering dry land"
+    },
+    {
+     "word": "solar panel",
+     "definition": "device that turns sunlight into electricity"
+    },
+    {
+     "word": "dock",
+     "definition": "park a boat"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "In Bangladesh, heavy monsoon rains cause big floods every year, covering roads in deep water. In river villages, kids do not travel to school—the school comes to them! A wooden 'boat school' acts like a floating school bus, stopping at riverside villages to pick up students."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "Once all the students climb aboard, the boat docks along the riverbank and becomes a floating classroom! Inside the boat are wooden desks, a blackboard, a small library, and even laptops powered by solar panels on the boat's roof. Classes last about three hours so the boat can teach two or three groups a day."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Because boat classes are short, there is no big hot lunch on board. Instead, kids eat their meals at home with their families and sometimes share small dry snacks during break. On the boat, students learn math, reading, and important lessons about protecting rivers and staying safe during floods."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After the boat drops them back at their village, kids help their families with farming or fishing and play cricket or kabaddi (a traditional tagging game) on dry fields. In April, schools and villages celebrate Pohela Boishakh (Bengali New Year) with colorful paper masks and sweet rice treats."
+    }
+   }
+  },
+  {
+   "id": "germany",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "region": "Europe",
+   "word_bank": [
+    {
+     "word": "paper cone",
+     "definition": "triangle-shaped container"
+    },
+    {
+     "word": "treats",
+     "definition": "candy and small gifts"
+    },
+    {
+     "word": "sandwich",
+     "definition": "bread with fillings"
+    },
+    {
+     "word": "track",
+     "definition": "study path"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "German students do not wear school uniforms. Kids wear comfortable everyday clothes and carry sturdy, boxy backpacks with reflectors so cars can see them in the dark winter mornings. Many children walk to school on their own or ride bicycles along special bike paths."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "German elementary schools (Grundschule) have a very short day—classes start around 8:00 AM and finish around 12:30 PM or 1:00 PM! Students learn German, math, art, and religion or ethics. At age 10 (after 4th grade), students and parents choose which middle-school track fits the child's strengths best."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Because school ends around lunchtime, most kids go home to eat a warm meal with their family. At school, they have a mid-morning break to eat a Pausenbrot—a healthy sandwich made with dark bread, cheese, and slices of cucumber or apple brought from home in a lunchbox."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After going home at 1:00 PM, German kids do homework and spend afternoons at local sports clubs (Verein) for soccer, swimming, or gymnastics. Germany's most famous school tradition is the Schultüte: on the very first day of 1st grade, parents give children a giant, colorful paper cone filled with candy, pencils, and small toys!"
+    }
+   }
+  },
+  {
+   "id": "norway",
+   "name": "Norway",
+   "flag": "🇳🇴",
+   "region": "Europe",
+   "word_bank": [
+    {
+     "word": "snowsuit",
+     "definition": "warm waterproof full-body suit"
+    },
+    {
+     "word": "forest school",
+     "definition": "outdoor nature class"
+    },
+    {
+     "word": "open-faced sandwich",
+     "definition": "bread with toppings on top"
+    },
+    {
+     "word": "constitution",
+     "definition": "national law day"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "Norway is snowy and cold for much of the year, so kids dress for the weather! There are no uniforms—students wear thick wool sweaters and waterproof snowsuits. In winter, many children actually ski or pull sleds to school, parking their skis in racks outside the classroom door!"
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "School runs from about 8:30 AM to 2:00 PM, and kids call teachers by their first names. Norway's coolest school rule is Uteskole ('Outdoor School'): once a week, the whole class spends the entire day outside in the forest—even in freezing snow—learning science, math, and campfire cooking!"
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Norwegian schools do not have cafeterias. Every child brings a matpakke ('packed food') from home—usually open-faced sandwiches made with dark bread and sweet brown goat cheese (brunost), wrapped in wax paper. Kids eat at their desks for 20 minutes, then run outside to play in the snow or forest."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After school, kids love cross-country skiing, ice skating, or hiking with their families. The biggest school celebration of the year is May 17th (Syttende Mai), Norway's Constitution Day. Instead of military parades, children lead giant parades through every town, waving flags, playing marching band music, and eating as much ice cream and hot dogs as they want!"
+    }
+   }
+  },
+  {
+   "id": "morocco",
+   "name": "Morocco",
+   "flag": "🇲🇦",
+   "region": "Africa",
+   "word_bank": [
+    {
+     "word": "smock",
+     "definition": "loose coat worn over clothes"
+    },
+    {
+     "word": "trilingual",
+     "definition": "speaking three languages"
+    },
+    {
+     "word": "midday",
+     "definition": "middle of the day"
+    },
+    {
+     "word": "mint tea",
+     "definition": "sweet tea with fresh mint leaves"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "In Moroccan public schools, students wear their own everyday clothes, but they put a clean white or blue smock (like a doctor's lab coat) over their outfit to keep their clothes neat! In cities like Casablanca, kids walk or take buses; in the Atlas Mountains, children walk along rocky mountain trails to reach their village school."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "Moroccan students are trilingual! From a young age, they learn to read and write in Arabic (written from right to left), Tamazight (the local Berber language), and French—and many learn English too! Classrooms have wooden desks in neat rows, and students stand up politely whenever the teacher or a visitor enters the room."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Instead of eating lunch at school, Moroccan students get a long two-hour midday break from 12:00 PM to 2:00 PM! Kids walk home to eat a warm family meal—like couscous, flatbread, or tagine (slow-cooked meat and vegetables)—and drink sweet mint tea before returning to school for afternoon classes."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After school finishes around 5:00 PM, kids love playing street soccer in their neighborhoods or visiting local markets (souks) with their families. At the end of the school year, schools hold colorful award ceremonies where top students receive books and certificates in front of cheering parents, followed by music and pastries."
+    }
+   }
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt",
+   "flag": "🇪🇬",
+   "region": "Africa / Middle East",
+   "word_bank": [
+    {
+     "word": "weekend",
+     "definition": "rest days"
+    },
+    {
+     "word": "courtyard",
+     "definition": "open outdoor school yard"
+    },
+    {
+     "word": "falafel",
+     "definition": "fried bean balls"
+    },
+    {
+     "word": "calligraphy",
+     "definition": "artistic handwriting"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "In Egypt, the school week runs from Sunday to Thursday, with Friday and Saturday as the weekend! Most students wear neat school uniforms—like collared shirts, trousers, or skirts—in blue, beige, or green. In busy cities like Cairo, kids ride yellow school buses or walk through lively streets to reach class."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "Every morning, students line up in the school courtyard to do quick stretching exercises, sing the national anthem, and listen to school news before going inside. Classes are taught in Arabic (written from right to left) and English. Students also practice beautiful Arabic calligraphy and learn about ancient Egyptian history."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Most Egyptian schools do not serve hot lunches in a cafeteria. Instead, kids bring sandwiches from home—often stuffed with ta'amiya (green Egyptian falafel), cheese, or jam—to eat during a 20-to-30-minute break. During recess, boys and girls love playing soccer, jump rope, and chasing games in the sunny courtyard."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "School usually finishes around 2:00 PM or 3:00 PM. Afterward, many kids go to sports clubs to swim, play tennis, or practice martial arts. Before the holiday of Ramadan, students decorate their classrooms with colorful paper lanterns called fanous and sing traditional celebration songs together."
+    }
+   }
+  },
+  {
+   "id": "uae",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "region": "Middle East",
+   "word_bank": [
+    {
+     "word": "robe",
+     "definition": "long loose traditional outfit"
+    },
+    {
+     "word": "half-day",
+     "definition": "morning-only school day"
+    },
+    {
+     "word": "robotics",
+     "definition": "building and coding robots"
+    },
+    {
+     "word": "treats",
+     "definition": "sweets and nuts"
+    }
+   ],
+   "lessons": {
+    "lesson_1": {
+     "title": "Getting There & Getting Ready",
+     "text": "In the UAE, local Emirati boys wear a crisp white robe (kandura) with a headscarf, while girls wear a long black robe (abaya) or neat school uniform. Because the desert weather is very hot, almost all kids travel to school in air-conditioned buses or family cars."
+    },
+    "lesson_2": {
+     "title": "Inside the Classroom",
+     "text": "The UAE has a half-day on Friday—school finishes at 11:30 AM so families can go to midday Friday prayers! Classrooms are super modern: students use iPads, smartboards, and robotics kits alongside lessons in Arabic, English, and Islamic Studies."
+    },
+    "lesson_3": {
+     "title": "Lunchtime & Recess",
+     "text": "Because it can be over 40°C outside, many UAE schools have indoor air-conditioned gyms and shaded play areas for recess! Students either bring packed lunches from home or buy healthy meals—like grilled chicken wraps, hummus, fruit, and juice—from the school canteen."
+    },
+    "lesson_4": {
+     "title": "After School & Traditions",
+     "text": "After school, kids enjoy indoor sports, coding clubs, or camel-riding and desert camping with their families in winter. One favorite school tradition is Hag Al Laila: children wear bright traditional clothes, carry woven bags, and walk around school singing songs to collect treats, sweets, and nuts!"
+    }
+   }
+  }
+ ],
+ "target_phrases": {
+  "lesson_1": {
+   "title": "Lesson 1: Getting There & Getting Ready",
+   "phrases": [
+    "In [Country], students usually go to school by [transport].",
+    "Unlike in Japan, they don't have to wear [uniforms / indoor shoes].",
+    "I was surprised that [fact]!"
+   ]
+  },
+  "lesson_2": {
+   "title": "Lesson 2: Inside the Classroom",
+   "phrases": [
+    "Their school day is [longer / shorter] than ours.",
+    "One interesting rule is that students have to / can't [action].",
+    "At my school in Japan, we [action], whereas in [Country], they [action]."
+   ]
+  },
+  "lesson_3": {
+   "title": "Lesson 3: Lunchtime & Recess",
+   "phrases": [
+    "For lunch, they eat [food] instead of eating in the classroom.",
+    "I would love to try [food / activity] because it looks [adjective].",
+    "I wish our recess was as long as theirs!"
+   ]
+  },
+  "lesson_4": {
+   "title": "Lesson 4: After School & Special Traditions",
+   "phrases": [
+    "After school, most kids [activity] instead of going to cram school.",
+    "My favorite tradition is [event], when students [action].",
+    "Out of everything I learned, the coolest thing is [fact]."
+   ]
+  },
+  "lesson_5": {
+   "title": "Lesson 5: World School Showcase",
+   "phrases": [
+    "Today, I'm going to compare school life in [Country] with Japan.",
+    "As you can see in my drawing, [explain picture].",
+    "Would you rather go to school in [Country] or Japan? Why?"
+   ]
+  }
+ }
+};
+const CUE_MD = "# Lesson 5 Speech Cue Card Template\n\n1. Greeting & Hook:\n\"Hello everyone! Today I will tell you about going to school in [Country Name]. Did you know that [write 1 surprising fact]?\"\n\n2. Getting Ready (Lesson 1):\n\"First, in [Country Name], students get to school by [transport]. They wear [clothes / uniform / shoes].\"\n\n3. Inside the Classroom (Lesson 2):\n\"Second, school starts at [time] and finishes at [time]. One interesting rule or class is [detail]. This is different from Japan because [comparison].\"\n\n4. Lunch & Recess (Lesson 3):\n\"Third, at lunchtime, students eat [food] in [place]. At recess, they like to [activity].\"\n\n5. After School & Traditions (Lesson 4):\n\"Finally, after school, kids [after-school activity]. A special school tradition is [tradition/holiday].\"\n\n6. Closing Opinion:\n\"If I could visit a school in [Country Name], I would really like to try [favorite detail] because [reason]. Thank you for listening! Do you have any questions?\"\n";
+
+const TEACHER_PIN = "1234";
+const STORE_KEY = "wsrp.unlockedLessons.v1";
+const LOCKABLE = [2, 3, 4];
+
+/* ---------- helpers ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/* ---------- lesson lock state ---------- */
+// Default: Lesson 1 open, Lessons 2–4 "Coming Soon".
+const unlocked = { 2: false, 3: false, 4: false };
+
+function saveLocks() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(unlocked)); } catch (e) { /* storage unavailable */ }
+}
+function loadLocks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved) LOCKABLE.forEach((n) => { unlocked[n] = saved[n] === true; });
+  } catch (e) { /* ignore */ }
+  // A teacher's share link (?open=2,3 | ?open=all | ?open=none) sets the state on this device.
+  const param = new URLSearchParams(location.search).get("open");
+  if (param !== null) {
+    const p = param.toLowerCase();
+    const list = p.split(",").map((x) => parseInt(x, 10));
+    LOCKABLE.forEach((n) => { unlocked[n] = p === "all" || list.includes(n); });
+    saveLocks();
+  }
+}
+const isOpen = (n) => n === 1 || n === 5 || unlocked[n] === true;
+function shareLink() {
+  const open = LOCKABLE.filter((n) => unlocked[n]);
+  const value = open.length === LOCKABLE.length ? "all" : open.length ? open.join(",") : "none";
+  return location.origin + location.pathname + "?open=" + value;
+}
+
+/* ---------- view state ---------- */
+let country = null;   // current country object or null (home)
+let tab = "1";        // "1".."4" or "cue"
+
+/* ---------- text rendering ---------- */
+function fillBlanks(text) {
+  return esc(text).replace(/\[([^\]]+)\]/g, (m, inner) => {
+    if (country && /^country( name)?$/i.test(inner.trim())) {
+      return '<span class="blank filled">' + esc(country.name) + "</span>";
+    }
+    return '<span class="blank">' + inner + "</span>";
+  });
+}
+function highlightVocab(text, wordBank) {
+  const words = wordBank.map((w) => w.word).sort((a, b) => b.length - a.length).map(reEsc);
+  if (!words.length) return esc(text);
+  const re = new RegExp("\\b(" + words.join("|") + ")(e?s)?\\b", "gi");
+  return esc(text).replace(re, '<strong class="vocab">$&</strong>');
+}
+function parseCue(md) {
+  const out = { title: "", steps: [] };
+  md.split(/\r?\n/).forEach((line) => {
+    line = line.trim();
+    if (!line) return;
+    let m;
+    if ((m = line.match(/^#\s+(.*)$/))) out.title = m[1];
+    else if ((m = line.match(/^\d+\.\s+(.*?):?$/))) out.steps.push({ label: m[1], text: "" });
+    else if (out.steps.length) {
+      const step = out.steps[out.steps.length - 1];
+      step.text += (step.text ? " " : "") + line.replace(/^["“]|["”]$/g, "");
+    }
+  });
+  return out;
+}
+const CUE = parseCue(CUE_MD);
+
+/* ---------- views ---------- */
+function renderHome() {
+  document.title = "World School Research Portal";
+  $("#app").innerHTML =
+    '<section class="hero">' +
+      "<h1>World School Research Portal</h1>" +
+      "<p>What is school like in other countries? Choose a country to start your research!</p>" +
+    "</section>" +
+    '<ul class="grid">' +
+    DATA.countries.map((c) =>
+      "<li>" +
+        '<button class="country-card" type="button" data-country="' + esc(c.id) + '">' +
+          '<span class="flag" aria-hidden="true">' + c.flag + "</span>" +
+          '<span class="name">' + esc(c.name) + "</span>" +
+          '<span class="tag r-' + slug(c.region) + '">' + esc(c.region) + "</span>" +
+        "</button>" +
+      "</li>").join("") +
+    "</ul>";
+}
+
+function tabButton(id, top, bottom, cls) {
+  const selected = tab === id;
+  return '<button class="tab ' + cls + '" type="button" role="tab" id="tab-' + id + '" data-tab="' + id + '"' +
+    ' aria-selected="' + selected + '" aria-controls="panel" tabindex="' + (selected ? 0 : -1) + '">' +
+    "<span>" + top + "</span><small>" + bottom + "</small></button>";
+}
+
+function renderPanel() {
+  if (tab === "cue") {
+    return '<p class="kicker">Lesson 5 · World School Showcase</p>' +
+      "<h2>🎤 Speech Cue Card</h2>" +
+      '<p class="cue-intro">Use your notes from Lessons 1–4 to fill in the blue blanks. Then practice saying your speech out loud!</p>' +
+      '<ol class="cue-steps">' +
+      CUE.steps.map((s) => "<li><h3>" + esc(s.label) + "</h3><p>" + fillBlanks(s.text) + "</p></li>").join("") +
+      "</ol>" +
+      '<div class="row"><button class="btn ghost small" type="button" data-phrases="5">💬 Lesson 5 target phrases</button>' +
+      '<button class="btn ghost small" type="button" data-print>🖨️ Print cue card</button></div>';
+  }
+  const n = Number(tab);
+  const lesson = country.lessons["lesson_" + n];
+  if (!isOpen(n)) {
+    return '<div class="soon"><div class="big" aria-hidden="true">🔒</div>' +
+      '<p class="kicker">Lesson ' + n + "</p>" +
+      "<h2>Coming Soon!</h2>" +
+      "<p>“" + esc(lesson.title) + "” will open when your teacher is ready.</p></div>";
+  }
+  return '<p class="kicker">Lesson ' + n + "</p>" +
+    "<h2>" + esc(lesson.title) + "</h2>" +
+    '<p class="passage">' + highlightVocab(lesson.text, country.word_bank) + "</p>" +
+    '<button class="btn ghost small" type="button" data-phrases="' + n + '">💬 Lesson ' + n + " target phrases</button>";
+}
+
+function renderCountry() {
+  const c = country;
+  document.title = c.name + " · World School Research Portal";
+  const tabs = [1, 2, 3, 4].map((n) => {
+    const open = isOpen(n);
+    return tabButton(String(n), (open ? "" : "🔒 ") + "Lesson " + n,
+      open ? esc(c.lessons["lesson_" + n].title) : "Coming Soon", open ? "" : "locked");
+  }).join("") + tabButton("cue", "🎤 Lesson 5", "Speech Cue Card", "cue");
+
+  $("#app").innerHTML =
+    '<button class="btn ghost back" type="button" data-home>← Back to All Countries</button>' +
+    '<header class="country-head">' +
+      '<span class="flag" aria-hidden="true">' + c.flag + "</span>" +
+      "<div><h1>" + esc(c.name) + "</h1>" +
+      '<span class="tag r-' + slug(c.region) + '">' + esc(c.region) + "</span></div>" +
+    "</header>" +
+    '<section class="wordbank" aria-labelledby="wbTitle">' +
+      '<h2 id="wbTitle">📖 Word Bank</h2><dl>' +
+      c.word_bank.map((w) => '<div class="entry"><dt>' + esc(w.word) + "</dt><dd>" + esc(w.definition) + "</dd></div>").join("") +
+    "</dl></section>" +
+    '<div class="tabs" role="tablist" aria-label="Lessons">' + tabs + "</div>" +
+    '<section class="panel" id="panel" role="tabpanel" aria-labelledby="tab-' + tab + '" tabindex="0">' + renderPanel() + "</section>";
+}
+
+function render() {
+  if (country) renderCountry(); else renderHome();
+}
+
+/* ---------- routing (hash-based so the browser Back button works) ---------- */
+function route(resetTab) {
+  const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  const next = DATA.countries.find((c) => c.id === id) || null;
+  if (next !== country || resetTab) tab = "1";   // Lesson 1 open by default
+  country = next;
+  render();
+}
+function go(id) {
+  const target = id ? "#/" + id : "#/";
+  if (location.hash === target) { route(true); } else { location.hash = target; }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => route(false));
+
+function selectTab(id, focus) {
+  tab = id;
+  renderCountry();
+  if (focus) { const b = $("#tab-" + id); if (b) b.focus(); }
+}
+
+/* ---------- Target Phrases drawer ---------- */
+const phrasesDlg = $("#phrasesDlg");
+let phraseLesson = 1;
+
+function currentLesson() {
+  if (country) return tab === "cue" ? 5 : Number(tab);
+  // On the home screen: the newest lesson the teacher has opened.
+  return [4, 3, 2].find((n) => unlocked[n]) || 1;
+}
+function renderPhrases() {
+  $("#phrasePills").innerHTML = [1, 2, 3, 4, 5].map((n) =>
+    '<button class="pill' + (isOpen(n) ? "" : " locked") + '" type="button" role="tab" data-pl="' + n + '"' +
+    ' aria-selected="' + (n === phraseLesson) + '" aria-label="Lesson ' + n + (isOpen(n) ? "" : " (coming soon)") + '">' +
+    (isOpen(n) ? "" : "🔒 ") + "Lesson " + n + "</button>").join("");
+  const set = DATA.target_phrases["lesson_" + phraseLesson];
+  if (!isOpen(phraseLesson)) {
+    $("#phraseBody").innerHTML = '<div class="soon"><div class="big" aria-hidden="true">🔒</div><h3 class="phrase-title">Coming Soon!</h3>' +
+      "<p>These phrases will open with Lesson " + phraseLesson + ".</p></div>";
+    return;
+  }
+  $("#phraseBody").innerHTML =
+    '<h3 class="phrase-title">' + esc(set.title) + "</h3>" +
+    '<ol class="phrases">' +
+    set.phrases.map((p, i) => '<li><span class="n" aria-hidden="true">' + (i + 1) + "</span><span>" + fillBlanks(p) + "</span></li>").join("") +
+    "</ol>";
+}
+function openPhrases(n) {
+  phraseLesson = n || currentLesson();
+  renderPhrases();
+  if (!phrasesDlg.open) phrasesDlg.showModal();
+}
+
+/* ---------- Teacher mode ---------- */
+const teacherDlg = $("#teacherDlg");
+let teacherAuthed = false;
+
+function renderTeacher() {
+  const body = $("#teacherBody");
+  if (!teacherAuthed) {
+    body.innerHTML =
+      '<form id="pinForm" autocomplete="off">' +
+        '<div class="field"><label for="pin">Enter the teacher PIN</label>' +
+        '<input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>' +
+        '<p class="err" id="pinErr" role="alert"></p>' +
+        '<button class="btn" type="submit">Unlock</button>' +
+      "</form>";
+    return;
+  }
+  body.innerHTML =
+    '<p style="margin-top:0">Tap a lesson to open or close it. Lesson 1 and the Speech Cue Card are always open.</p>' +
+    LOCKABLE.map((n) =>
+      '<button class="switch-row" type="button" role="switch" aria-checked="' + unlocked[n] + '" data-toggle="' + n + '">' +
+        '<span class="lbl">Lesson ' + n + "<small>" + esc(DATA.countries[0].lessons["lesson_" + n].title) + "</small></span>" +
+        '<span class="state">' + (unlocked[n] ? "✅ Unlocked" : "🔒 Coming Soon") + "</span>" +
+      "</button>").join("") +
+    '<div class="row">' +
+      '<button class="btn small" type="button" data-all="1">Unlock all</button>' +
+      '<button class="btn ghost small" type="button" data-all="0">Lock all</button>' +
+    "</div>" +
+    '<p class="note">These switches are saved on <strong>this device only</strong>. To open the same lessons on your students’ devices, share this link with them:</p>' +
+    '<div class="field"><input class="link" id="shareLink" type="text" readonly aria-label="Student link" value="' + esc(shareLink()) + '"></div>' +
+    '<div class="row"><button class="btn ghost small" type="button" data-copy>📋 Copy student link</button>' +
+    '<button class="btn small" type="button" data-close>Done</button></div>';
+}
+function locksChanged() {
+  saveLocks();
+  // Drop any ?open= parameter so it doesn't override the teacher's new choice on reload.
+  if (location.search) {
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { /* ignore */ }
+  }
+  renderTeacher();
+  render();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) {
+    // click on a dialog backdrop closes it
+    if (e.target instanceof HTMLDialogElement) e.target.close();
+    return;
+  }
+  if (t.id === "homeBtn" || t.hasAttribute("data-home")) return go("");
+  if (t.dataset.country) return go(t.dataset.country);
+  if (t.dataset.tab) return selectTab(t.dataset.tab, false);
+  if (t.id === "phrasesBtn") return openPhrases();
+  if (t.dataset.phrases) return openPhrases(Number(t.dataset.phrases));
+  if (t.dataset.pl) { phraseLesson = Number(t.dataset.pl); renderPhrases(); const b = $('[data-pl="' + phraseLesson + '"]'); if (b) b.focus(); return; }
+  if (t.hasAttribute("data-print")) return window.print();
+  if (t.hasAttribute("data-close")) return t.closest("dialog").close();
+  if (t.id === "teacherBtn") {
+    renderTeacher();
+    teacherDlg.showModal();
+    const pin = $("#pin"); if (pin) pin.focus();
+    return;
+  }
+  if (t.dataset.toggle) {
+    const n = Number(t.dataset.toggle);
+    unlocked[n] = !unlocked[n];
+    locksChanged();
+    const b = $('[data-toggle="' + n + '"]'); if (b) b.focus();
+    return;
+  }
+  if (t.dataset.all) {
+    LOCKABLE.forEach((n) => { unlocked[n] = t.dataset.all === "1"; });
+    return locksChanged();
+  }
+  if (t.hasAttribute("data-copy")) {
+    const input = $("#shareLink");
+    const done = () => { t.textContent = "✅ Copied!"; };
+    const fallback = () => { input.focus(); input.select(); try { if (document.execCommand("copy")) done(); } catch (err) { /* user can copy manually */ } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(input.value).then(done, fallback);
+    else fallback();
+  }
+});
+
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "pinForm") return;
+  e.preventDefault();
+  const pin = $("#pin");
+  if (pin.value.trim() === TEACHER_PIN) {
+    teacherAuthed = true;
+    renderTeacher();
+    const first = $("[data-toggle]"); if (first) first.focus();
+  } else {
+    $("#pinErr").textContent = "That PIN is not right. Try again.";
+    pin.value = "";
+    pin.focus();
+  }
+});
+
+// Arrow-key navigation for the lesson tabs
+document.addEventListener("keydown", (e) => {
+  if (!e.target.matches || !e.target.matches(".tab")) return;
+  const order = ["1", "2", "3", "4", "cue"];
+  let i = order.indexOf(tab);
+  if (e.key === "ArrowRight") i = (i + 1) % order.length;
+  else if (e.key === "ArrowLeft") i = (i + order.length - 1) % order.length;
+  else if (e.key === "Home") i = 0;
+  else if (e.key === "End") i = order.length - 1;
+  else return;
+  e.preventDefault();
+  selectTab(order[i], true);
+});
+
+/* ---------- start ---------- */
+loadLocks();
+route(true);
+</script>
+</body>
+</html>
